@@ -1,0 +1,5 @@
+[application]
+name = "ui"
+default_platform = "web"
+[web.app]
+title = "ClinicBill"

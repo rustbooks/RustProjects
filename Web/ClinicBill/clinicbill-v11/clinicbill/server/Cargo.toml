@@ -1,0 +1,32 @@
+[package]
+name = "server"
+version = "0.2.0"
+edition = "2024"
+
+[features]
+# Single-file build: the web UI is compiled into the executable.
+embed = ["dep:rust-embed"]
+
+[[bin]]
+name = "clinicbill"
+path = "src/main.rs"
+
+[dependencies]
+rust-embed = { version = "8", features = ["mime-guess"], optional = true }
+rpassword = "7"
+shared = { path = "../shared" }
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+tower = { version = "0.5", features = ["limit"] }
+tower-http = { version = "0.6", features = ["cors", "set-header"] }
+sea-orm = { version = "=2.0.4", features = ["sqlx-sqlite", "sqlx-postgres", "runtime-tokio-rustls", "with-json", "macros", "with-uuid"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "v7"] }
+argon2 = { version = "0.5", features = ["std"] }
+sha2 = "0.10"
+password-hash = { version = "0.5", features = ["getrandom"] }
+dotenvy = "0.15"
+base64 = "0.22"
+calamine = "0.41"
+rust_xlsxwriter = "0.79"

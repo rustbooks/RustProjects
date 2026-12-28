@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=File Editor
+Exec=fileeditor %F
+Terminal=false
+Categories=Development;TextEditor;
+MimeType=text/plain;text/rust;text/x-java;text/x-python;application/toml;application/yaml;text/html;text/markdown;text/css;text/javascript;application/json;application/sql;

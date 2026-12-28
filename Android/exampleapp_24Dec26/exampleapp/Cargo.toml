@@ -1,0 +1,12 @@
+[package]
+name = "exampleapp"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.100"
+[dependencies]
+dioxus = { git = "https://github.com/DioxusLabs/dioxus", tag = "v0.7.12", features = ["mobile"] }
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

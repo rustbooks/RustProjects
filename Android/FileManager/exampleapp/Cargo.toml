@@ -1,0 +1,38 @@
+[package]
+name = "exampleapp"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+dioxus-native = { git = "https://github.com/DioxusLabs/dioxus", tag = "v0.7.12", default-features = false, features = ["prelude", "svg", "system-fonts", "hot-reload"] }
+blitz-shell = "0.2.3"
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+[patch.crates-io]
+blitz-shell = { path = "vendor/blitz-shell" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.android]
+package = "com.example.exampleapp"
+apk_name = "exampleapp"
+build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
+resources = "res"
+
+[package.metadata.android.sdk]
+min_sdk_version = 30
+target_sdk_version = 34
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.MANAGE_EXTERNAL_STORAGE"
+
+[package.metadata.android.application]
+label = "exampleapp"
+icon = "@drawable/icon"
+theme = "@android:style/Theme.DeviceDefault.NoActionBar"

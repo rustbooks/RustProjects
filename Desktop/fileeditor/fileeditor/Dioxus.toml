@@ -1,0 +1,9 @@
+[application]
+name = "fileeditor"
+
+[web.app]
+title = "File Editor"
+
+[bundle]
+identifier = "com.example.fileeditor"
+publisher = "Example"

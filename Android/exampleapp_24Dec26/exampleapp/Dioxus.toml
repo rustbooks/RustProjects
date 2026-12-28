@@ -1,0 +1,6 @@
+[application]
+name = "exampleapp"
+android_manifest = "android/AndroidManifest.xml"
+android_main_activity = "android/MainActivity.kt"
+[bundle]
+identifier = "com.example.exampleapp"
