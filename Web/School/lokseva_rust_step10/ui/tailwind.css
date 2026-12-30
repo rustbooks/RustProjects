@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@source "./src";
+@custom-variant dark (&:where(.dark, .dark *));
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-500 disabled:opacity-40 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600; }
+  .btn-primary { @apply border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500; }
+  .btn-danger { @apply border-red-600 bg-red-600 text-white hover:bg-red-700 dark:border-red-600 dark:bg-red-600 dark:hover:bg-red-500; }
+  .btn-sm { @apply px-2 py-1 text-xs; }
+  .input { @apply mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-normal text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100; }
+  .label { @apply block text-sm font-semibold; }
+  .card { @apply mb-4 rounded-lg border-t-4 border-blue-600 bg-white p-4 shadow dark:bg-slate-800; }
+  .alert { @apply mb-4 rounded-md border-l-4 border-sky-500 bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950 dark:text-sky-100; }
+  .nav { @apply flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-slate-300 hover:bg-white/10 hover:text-white; }
+  .nav-on { @apply bg-blue-600 text-white hover:bg-blue-600; }
+}

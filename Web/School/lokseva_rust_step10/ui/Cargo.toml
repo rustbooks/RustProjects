@@ -1,0 +1,11 @@
+[package]
+name = "ui"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+shared = { path = "../shared" }
+dioxus = { git = "https://github.com/DioxusLabs/dioxus", tag = "v0.7.12", features = ["web"] }
+gloo-net = { version = "0.6", features = ["http", "json"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+js-sys = "0.3"
+serde = "1"
